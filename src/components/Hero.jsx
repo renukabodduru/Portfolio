@@ -79,12 +79,12 @@ export default function Hero({ onNavigateItem }) {
     <section
       id="hero"
       ref={heroRef}
-      className="relative pt-24 sm:pt-28 pb-14 overflow-hidden bg-[#F3F3F1]"
+      className="relative pt-20 sm:pt-28 pb-10 sm:pb-14 overflow-hidden bg-[#F3F3F1]"
     >
       {/* Giant Full-Width Italic Editorial Serif Name (00:00 in video) */}
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 pt-6 pb-8 sm:pb-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 pt-4 sm:pt-6 pb-6 sm:pb-12">
         <div ref={titleRef} className="hero-stagger text-center will-change-transform">
-          <h1 className="font-editorial italic font-normal tracking-[-0.035em] leading-[0.92] text-[3.8rem] sm:text-[6.8rem] lg:text-[9.2rem] text-[#141414] select-none">
+          <h1 className="font-editorial italic font-normal tracking-[-0.035em] leading-[0.94] text-[clamp(2.55rem,11.2vw,9.2rem)] text-[#141414] select-none">
             {PROFILE.name}
           </h1>
         </div>
@@ -96,7 +96,7 @@ export default function Hero({ onNavigateItem }) {
       </div>
 
       {/* Lower Hero Stage: Crosshair + Center Line-Art Illustration + Right Manifesto */}
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 pt-8 sm:pt-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 pt-6 sm:pt-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
           <div className="hidden lg:flex lg:col-span-2 items-center justify-between text-[#141414] font-mono text-base">
             <span>+</span>
@@ -106,23 +106,23 @@ export default function Hero({ onNavigateItem }) {
             ref={illusRef}
             className="hero-stagger lg:col-span-7 flex justify-center will-change-transform"
           >
-            <CreatorDeskIllustration className="w-full max-w-[580px] h-auto" />
+            <CreatorDeskIllustration className="w-full max-w-[360px] sm:max-w-[490px] lg:max-w-[580px] h-auto" />
           </div>
 
           <div
             ref={manifestoRef}
-            className="hero-stagger lg:col-span-3 space-y-4 text-left lg:text-right will-change-transform"
+            className="hero-stagger lg:col-span-3 space-y-4 text-center lg:text-right will-change-transform"
           >
             <div className="hidden lg:flex justify-end text-[#141414] font-mono text-base mb-4">
               <span>+</span>
             </div>
-            <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#3A3A38] leading-relaxed">
+            <p className="mx-auto lg:mx-0 max-w-xs lg:max-w-none text-[10px] font-mono uppercase tracking-[0.14em] text-[#3A3A38] leading-relaxed">
               PASSIONATE ABOUT CREATING UNFORGETTABLE AND BEAUTIFUL DIGITAL EXPERIENCES.
             </p>
           </div>
         </div>
 
-        <p className="hero-stagger text-center text-[10px] font-mono text-[#7A7A78] mt-12">
+        <p className="hero-stagger text-center text-[10px] font-mono text-[#7A7A78] mt-8 sm:mt-12">
           Just a creator &amp; CSE student crafting from India.
         </p>
       </div>

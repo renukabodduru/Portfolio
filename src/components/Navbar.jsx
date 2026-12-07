@@ -22,10 +22,10 @@ export default function Navbar({ onNavigateSection }) {
     <header className="fixed inset-x-0 top-0 z-40 bg-[#F3F3F1]/85 backdrop-blur-md">
       <nav
         aria-label="Primary header"
-        className="mx-auto max-w-7xl px-5 sm:px-10 h-14 flex items-center justify-between gap-4 text-[11px]"
+        className="mx-auto max-w-7xl px-4 sm:px-10 h-14 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 text-[11px]"
       >
         {/* Top-left: Spinning asterisk + availability */}
-        <div className="flex items-center gap-2.5 text-[#141414]">
+        <div className="flex items-center gap-2.5 text-[#141414] justify-self-start">
           <motion.span
             animate={{ rotate: 360 }}
             transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
@@ -45,7 +45,7 @@ export default function Navbar({ onNavigateSection }) {
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onClick={() => onNavigateSection?.('hero', 'Back to Home')}
-          className="relative h-8 min-w-[140px] flex items-center justify-center cursor-pointer focus:outline-none"
+          className="relative h-8 min-w-[120px] sm:min-w-[140px] flex items-center justify-center justify-self-center cursor-pointer focus:outline-none"
         >
           <AnimatePresence mode="wait" initial={false}>
             {showBackToHome ? (
@@ -76,7 +76,7 @@ export default function Navbar({ onNavigateSection }) {
         </button>
 
         {/* Top-right: Role */}
-        <div className="flex items-center gap-4 font-mono text-[10px] text-[#555553]">
+        <div className="flex items-center justify-self-end gap-4 font-mono text-[10px] text-[#555553]">
           <span className="hidden md:inline text-right">{PROFILE.educationShort}</span>
         </div>
       </nav>

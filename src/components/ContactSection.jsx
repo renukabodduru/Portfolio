@@ -58,27 +58,27 @@ export default function ContactSection({ onNavigateItem }) {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative pt-20 sm:pt-28 bg-[#141414] text-white overflow-hidden"
+      className="relative pt-16 sm:pt-24 lg:pt-28 bg-[#141414] text-white overflow-hidden"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8 pb-20 text-center">
+      <div className="mx-auto max-w-4xl px-4 sm:px-8 pb-16 sm:pb-20 text-center">
         <div ref={illusRef} className="flex justify-center mb-6 will-change-transform">
-          <CreatorDeskIllustration inverted className="w-full max-w-[460px] h-auto" />
+          <CreatorDeskIllustration inverted className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[460px] h-auto" />
         </div>
 
         <p className="text-[11px] font-mono text-white/55 mb-2">Don&apos;t be shy</p>
-        <h2 className="font-editorial italic font-normal text-5xl sm:text-7xl text-white tracking-tight">
+        <h2 className="font-editorial italic font-normal text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight">
           Say Hello
         </h2>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
           <motion.a
             href={`mailto:${PROFILE.email}`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-medium text-[#141414] hover:bg-white/90"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-6 py-3 text-xs sm:text-sm font-medium text-[#141414] hover:bg-white/90 max-w-full"
           >
-            <Mail className="h-4 w-4" />
-            <span>{PROFILE.email}</span>
+            <Mail className="h-4 w-4 shrink-0" />
+            <span className="truncate">{PROFILE.email}</span>
           </motion.a>
 
           <motion.button

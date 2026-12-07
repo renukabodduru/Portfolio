@@ -56,14 +56,14 @@ export default function SkillsSection() {
     <section
       id="skills"
       ref={ref}
-      className="relative py-20 sm:py-28 bg-gradient-to-b from-[#FFF7ED] via-[#FFEDD5] to-[#FFF7ED] border-t border-slate-900/[0.1] overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#FFF7ED] via-[#FFEDD5] to-[#FFF7ED] border-t border-slate-900/[0.1] overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-1/4 h-72 w-96 rounded-full bg-[#FED7AA]/55 blur-[100px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 space-y-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 space-y-8 sm:space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#7A7A78] flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
@@ -76,11 +76,11 @@ export default function SkillsSection() {
         <div
           ref={stackRef}
           onMouseLeave={() => setHoveredTool(null)}
-          className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start will-change-transform"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-start will-change-transform"
         >
           {SKILL_GROUPS.map((group, gIdx) => (
             <div key={group.id} className="space-y-3">
-              <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#7A7A78]">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-mono uppercase tracking-[0.16em] text-[#7A7A78]">
                 <span className="text-[#141414] font-medium">
                   0{gIdx + 1} · {group.title}
                 </span>
@@ -97,7 +97,8 @@ export default function SkillsSection() {
                     <li
                       key={key}
                       onMouseEnter={() => setHoveredTool(key)}
-                      className="skill-row-anim relative px-3 -mx-3 py-3 sm:py-3.5 grid grid-cols-12 items-center gap-2 cursor-default"
+                      onClick={() => setHoveredTool((prev) => (prev === key ? null : key))}
+                      className="skill-row-anim relative px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 py-3 sm:py-3.5 grid grid-cols-12 items-center gap-2 cursor-default"
                     >
                       {isHovered && (
                         <motion.span
@@ -108,7 +109,7 @@ export default function SkillsSection() {
                       )}
 
                       <span
-                        className={`relative z-10 col-span-8 text-2xl sm:text-3xl lg:text-[2.25rem] tracking-[-0.025em] leading-[1.15] transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`relative z-10 col-span-9 text-xl sm:text-2xl xl:text-[2.25rem] tracking-[-0.025em] leading-[1.15] transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           itemIdx % 2 === 1 ? 'font-editorial italic' : 'font-normal'
                         } ${isHovered ? 'text-white' : 'text-[#141414]'}`}
                       >
@@ -116,7 +117,7 @@ export default function SkillsSection() {
                       </span>
 
                       <span
-                        className={`relative z-10 col-span-4 flex items-center justify-end gap-1.5 font-mono text-[11px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`relative z-10 col-span-3 flex items-center justify-end gap-1.5 font-mono text-[11px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isHovered ? 'opacity-95 text-white' : 'opacity-45 text-[#7A7A78]'
                         }`}
                       >

@@ -36,9 +36,9 @@ export default function DevelopmentStudio() {
     <section
       id="development"
       ref={ref}
-      className="py-20 sm:py-24 bg-[#F3F3F1] border-t border-slate-900/[0.1]"
+      className="py-16 sm:py-24 bg-[#F3F3F1] border-t border-slate-900/[0.1] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#7A7A78]">
@@ -74,7 +74,8 @@ export default function DevelopmentStudio() {
               <div
                 key={track.id}
                 onMouseEnter={() => setHoveredId(track.id)}
-                className="dev-row-anim relative py-5 px-3 -mx-3 grid grid-cols-1 md:grid-cols-12 items-center gap-3 cursor-default"
+                onClick={() => setHoveredId((prev) => (prev === track.id ? null : track.id))}
+                className="dev-row-anim relative py-5 px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2 sm:gap-3 cursor-default"
               >
                 {isHovered && (
                   <motion.span

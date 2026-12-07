@@ -169,14 +169,14 @@ export function EditorialNavStrip({ onNavigate, items, dark = false }) {
         </AnimatePresence>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 py-3.5 grid grid-cols-2 sm:grid-cols-5 items-center gap-3 text-xs">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 py-3.5 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 items-center gap-3 text-xs">
         {items.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onMouseEnter={() => setHoveredLabel(item.label)}
             onClick={() => onNavigate(item)}
-            className="group text-left py-1 cursor-pointer transition-colors"
+            className="group text-left py-1.5 min-h-[40px] cursor-pointer transition-colors"
           >
             <span
               className={`block text-[10px] font-mono transition-colors ${dark || isRibbonActive ? 'text-white/50 group-hover:text-white' : 'text-[#7A7A78]'
@@ -194,7 +194,7 @@ export function EditorialNavStrip({ onNavigate, items, dark = false }) {
         ))}
 
         <div
-          className={`hidden sm:block text-right font-mono text-[11px] transition-colors ${dark || isRibbonActive ? 'text-white/55' : 'text-[#7A7A78]'
+          className={`hidden md:block text-right font-mono text-[11px] transition-colors ${dark || isRibbonActive ? 'text-white/55' : 'text-[#7A7A78]'
             }`}
         >
           ©{new Date().getFullYear()}
@@ -387,13 +387,20 @@ export function CreatorDeskIllustration({ className = '', inverted = false }) {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const handleMouseMove = (e) => {
+  const updatePointer = (clientX, clientY) => {
     const svg = svgRef.current;
     if (!svg) return;
     const rect = svg.getBoundingClientRect();
     pointerRef.current.active = true;
-    pointerRef.current.tx = ((e.clientX - rect.left) / rect.width) * 560;
-    pointerRef.current.ty = ((e.clientY - rect.top) / rect.height) * 320;
+    pointerRef.current.tx = ((clientX - rect.left) / rect.width) * 560;
+    pointerRef.current.ty = ((clientY - rect.top) / rect.height) * 320;
+  };
+
+  const handleMouseMove = (e) => updatePointer(e.clientX, e.clientY);
+
+  const handleTouchMove = (e) => {
+    const touch = e.touches?.[0];
+    if (touch) updatePointer(touch.clientX, touch.clientY);
   };
 
   const handleMouseLeave = () => {
@@ -410,6 +417,9 @@ export function CreatorDeskIllustration({ className = '', inverted = false }) {
       aria-hidden="true"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchMove}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleMouseLeave}
       className={`select-none cursor-crosshair ${className}`}
     >
       {/* Interactive dot-matrix grid backdrop */}
@@ -857,13 +867,20 @@ export function DotMatrixSplitSphere({ className = '' }) {
     };
   }, []);
 
-  const handleMouseMove = (e) => {
+  const updateMouse = (clientX, clientY) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
     mouseRef.current.active = true;
-    mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * 280;
-    mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * 270;
+    mouseRef.current.x = ((clientX - rect.left) / rect.width) * 280;
+    mouseRef.current.y = ((clientY - rect.top) / rect.height) * 270;
+  };
+
+  const handleMouseMove = (e) => updateMouse(e.clientX, e.clientY);
+
+  const handleTouchMove = (e) => {
+    const touch = e.touches?.[0];
+    if (touch) updateMouse(touch.clientX, touch.clientY);
   };
 
   const handleMouseLeave = () => {
@@ -875,22 +892,25 @@ export function DotMatrixSplitSphere({ className = '' }) {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchMove}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleMouseLeave}
       className={`relative inline-flex flex-col items-start select-none ${className}`}
     >
       {/* Soft radial shadow behind the split sphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-[45%] -translate-y-[45%] h-[185px] w-[185px] rounded-full bg-[#141414]/[0.12] blur-2xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-[45%] -translate-y-[45%] h-[155px] w-[155px] sm:h-[185px] sm:w-[185px] rounded-full bg-[#141414]/[0.12] blur-2xl"
       />
       {/* Subtle grounding shadow beneath the sphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-[18px] w-[150px] rounded-full bg-[#141414]/[0.14] blur-md"
+        className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-[16px] w-[130px] sm:h-[18px] sm:w-[150px] rounded-full bg-[#141414]/[0.14] blur-md"
       />
       <canvas
         ref={canvasRef}
         aria-label="Interactive horizontal split 3D dot-matrix sphere"
-        className="relative z-10 w-[260px] sm:w-[280px] h-auto cursor-crosshair"
+        className="relative z-10 w-[220px] sm:w-[260px] lg:w-[280px] h-auto cursor-crosshair"
         style={{ aspectRatio: '280 / 270' }}
       />
     </div>

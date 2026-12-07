@@ -34,9 +34,9 @@ export default function TimelineSection() {
     <section
       id="timeline"
       ref={ref}
-      className="py-20 sm:py-28 bg-[#F3F3F1] border-t border-black/[0.08]"
+      className="py-16 sm:py-24 lg:py-28 bg-[#F3F3F1] border-t border-black/[0.08] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-2.5">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#6B6B67]">
@@ -60,7 +60,8 @@ export default function TimelineSection() {
                 <div
                   key={entry.id}
                   onMouseEnter={() => setHoveredId(entry.id)}
-                  className="idx-row relative py-5 px-4 -mx-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs sm:text-sm cursor-default"
+                  onClick={() => setHoveredId((prev) => (prev === entry.id ? null : entry.id))}
+                  className="idx-row relative py-5 px-2.5 sm:px-4 -mx-2.5 sm:-mx-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-start sm:items-center text-xs sm:text-sm cursor-default"
                 >
                   {isHovered && (
                     <motion.span

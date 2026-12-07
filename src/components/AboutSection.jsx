@@ -157,13 +157,13 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative pt-20 sm:pt-28 pb-0 bg-[#F3F3F1] border-t border-slate-900/[0.1] overflow-hidden"
+      className="relative pt-16 sm:pt-24 lg:pt-28 pb-0 bg-[#F3F3F1] border-t border-slate-900/[0.1] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 space-y-20 sm:space-y-28 pb-20 sm:pb-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-10 space-y-16 sm:space-y-24 lg:space-y-28 pb-16 sm:pb-24">
         {/* Opening Statement + Parallaxed Monochrome Editorial Card (00:16 - 00:18 in video) */}
         <div className="relative">
-          <p className="about-fade text-2xl sm:text-4xl lg:text-[2.85rem] font-normal tracking-[-0.025em] leading-[1.18] text-[#141414] max-w-3xl relative z-10">
-            <span className="inline-block w-12 sm:w-24" />
+          <p className="about-fade text-xl sm:text-3xl lg:text-[2.85rem] font-normal tracking-[-0.025em] leading-[1.2] text-[#141414] max-w-3xl relative z-10">
+            <span className="inline-block w-6 sm:w-16 lg:w-24" />
             Currently pursuing {PROFILE.educationShort}, living at the intersection of{' '}
             <span className="font-editorial italic">code</span> and{' '}
             <span className="font-editorial italic">creativity</span>.
@@ -171,18 +171,18 @@ export default function AboutSection() {
 
           <div
             ref={frameRef}
-            className="mt-10 sm:mt-14 ml-auto max-w-4xl bg-[#E7E7E4] border border-slate-900/[0.1] p-8 sm:p-14 shadow-[0_28px_64px_-14px_rgba(20,20,20,0.22),0_10px_24px_-8px_rgba(20,20,20,0.10)] will-change-transform"
+            className="mt-8 sm:mt-14 ml-auto max-w-4xl bg-[#E7E7E4] border border-slate-900/[0.1] p-6 sm:p-10 lg:p-14 shadow-[0_28px_64px_-14px_rgba(20,20,20,0.22),0_10px_24px_-8px_rgba(20,20,20,0.10)] will-change-transform"
           >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
               <div className="md:col-span-5">
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#7A7A78]">
                   About {PROFILE.name}
                 </p>
-                <p className="font-editorial italic text-3xl sm:text-4xl text-[#141414] mt-2 leading-tight">
+                <p className="font-editorial italic text-2xl sm:text-3xl lg:text-4xl text-[#141414] mt-2 leading-tight">
                   Ideas into products &amp; visual stories.
                 </p>
               </div>
-              <div className="md:col-span-7 text-sm text-[#3A3A38] leading-[1.85]">
+              <div className="md:col-span-7 text-xs sm:text-sm text-[#3A3A38] leading-[1.85]">
                 {PROFILE.bio}
               </div>
             </div>
@@ -190,13 +190,13 @@ export default function AboutSection() {
         </div>
 
         {/* Left 3D Dot-Matrix Cut Sphere | Right Mixed Sans + Italic Serif Manifesto */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 flex justify-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+          <div className="lg:col-span-5 flex justify-center lg:justify-start">
             <DotMatrixSplitSphere />
           </div>
 
-          <div ref={quoteRef} className="lg:col-span-7 will-change-transform">
-            <p className="about-fade text-2xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.25] text-[#141414]">
+          <div ref={quoteRef} className="lg:col-span-7 text-center lg:text-left will-change-transform">
+            <p className="about-fade text-xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.02em] leading-[1.28] text-[#141414]">
               Enthusiastic about crafting{' '}
               <span className="font-editorial italic">ideas</span>,{' '}
               <span className="font-editorial italic">visual elements</span>,{' '}
@@ -208,10 +208,10 @@ export default function AboutSection() {
 
       </div>
 
-      {/* Full-Bleed Left Capabilities + Illustration | Right Interactive (a) (b) (c) (d) Process */}
+      {/* Full-Bleed Left Capabilities + Illustration | Right Interactive (a) (b) (c) Process */}
       <div
         ref={processBandRef}
-        className="relative py-20 sm:py-28 bg-white border-t border-slate-900/[0.1] overflow-hidden"
+        className="relative py-16 sm:py-24 lg:py-28 bg-white border-t border-slate-900/[0.1] overflow-hidden"
       >
         {/* Full-bleed scroll-activated light blue gradient background (fades back to white when left) */}
         <div
@@ -222,10 +222,10 @@ export default function AboutSection() {
           <div className="pointer-events-none absolute -bottom-20 right-1/4 h-72 w-96 rounded-full bg-[#C7E0FF]/75 blur-[95px]" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8 lg:sticky lg:top-24">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#5B6B82]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
                   <span>Core Capabilities</span>
@@ -234,13 +234,13 @@ export default function AboutSection() {
                   {PROCESS_STEPS[activeStep].code} {PROCESS_STEPS[activeStep].title}
                 </span>
               </div>
-              <p className="text-lg sm:text-xl font-normal text-[#141414] leading-relaxed">
+              <p className="text-base sm:text-xl font-normal text-[#141414] leading-relaxed">
                 {allSkills.join(', ')}.
               </p>
             </div>
 
-            <div ref={illusRef} className="will-change-transform">
-              <ProcessDeskIllustration className="w-full max-w-[260px] h-auto" />
+            <div ref={illusRef} className="flex justify-center lg:justify-start will-change-transform">
+              <ProcessDeskIllustration className="w-full max-w-[220px] sm:max-w-[260px] h-auto" />
             </div>
           </div>
 
@@ -253,9 +253,9 @@ export default function AboutSection() {
                   data-process-step={step.code}
                   onMouseEnter={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
-                  animate={{ x: isActive ? 6 : 0 }}
+                  animate={{ x: isActive ? 4 : 0 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-                  className={`about-fade py-7 px-5 -mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-4 transition-colors duration-300 cursor-pointer ${isActive
+                  className={`about-fade py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 transition-colors duration-300 cursor-pointer ${isActive
                     ? 'bg-white/75 backdrop-blur-md shadow-[0_10px_28px_-16px_rgba(29,78,216,0.2)]'
                     : 'hover:bg-white/40'
                     }`}

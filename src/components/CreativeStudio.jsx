@@ -176,20 +176,20 @@ export default function CreativeStudio() {
     <section
       id="creative"
       ref={sectionRef}
-      className="relative py-20 sm:py-28 bg-[#F3F3F1] border-t border-slate-900/[0.1] overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#F3F3F1] border-t border-slate-900/[0.1] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-10">
         {/* Top Row: Left Meta | Dynamic Center Serif Title | Right Instruction (00:08 - 00:12) */}
         <div
           ref={titleWrapRef}
-          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 py-8 will-change-transform"
+          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 py-4 sm:py-8 will-change-transform"
         >
-          <div className="lg:col-span-3 text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7A78] leading-relaxed">
+          <div className="lg:col-span-3 text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7A78] leading-relaxed text-center lg:text-left">
             <p>SELECTED WORKS</p>
             <p className="text-[#141414]">07 PUBLISHED CREATIONS</p>
           </div>
 
-          <div className="lg:col-span-6 text-center min-h-[82px] flex flex-col items-center justify-center">
+          <div className="lg:col-span-6 text-center min-h-[72px] sm:min-h-[82px] flex flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               {hoveredProject ? (
                 <motion.div
@@ -199,7 +199,7 @@ export default function CreativeStudio() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className="font-editorial italic text-4xl sm:text-5xl text-[#141414] leading-tight">
+                  <p className="font-editorial italic text-2xl sm:text-4xl lg:text-5xl text-[#141414] leading-tight">
                     {hoveredProject.title}
                   </p>
                   <p className="text-[10px] font-mono uppercase tracking-widest text-[#7A7A78] mt-1">
@@ -214,7 +214,7 @@ export default function CreativeStudio() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <h2 className="text-5xl sm:text-6xl font-normal tracking-[-0.03em] text-[#141414]">
+                  <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.03em] text-[#141414]">
                     <span className="font-editorial italic font-normal mr-1.5">Creative</span>Studio
                   </h2>
                 </motion.div>
@@ -222,8 +222,9 @@ export default function CreativeStudio() {
             </AnimatePresence>
           </div>
 
-          <div className="lg:col-span-3 text-left lg:text-right text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7A78] leading-relaxed">
-            <p>HOLD AND DRAG</p>
+          <div className="lg:col-span-3 text-center lg:text-right text-[10px] font-mono uppercase tracking-[0.14em] text-[#7A7A78] leading-relaxed">
+            <p className="hidden sm:block">HOLD AND DRAG</p>
+            <p className="sm:hidden">SWIPE CARDS</p>
             <p className="text-[#141414]">TO DISCOVER</p>
           </div>
         </div>
@@ -273,7 +274,7 @@ export default function CreativeStudio() {
         onMouseMove={onMouseMove}
         onMouseUp={stopDrag}
         onMouseLeave={stopDrag}
-        className={`relative flex items-end gap-4 overflow-x-auto px-5 sm:px-10 pb-8 pt-6 no-scrollbar select-none will-change-transform ${
+        className={`relative flex items-end gap-4 overflow-x-auto snap-x snap-mandatory sm:snap-none px-4 sm:px-10 pb-8 pt-6 no-scrollbar select-none touch-pan-x will-change-transform ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -290,7 +291,7 @@ export default function CreativeStudio() {
               onMouseLeave={() => setHoveredProject(null)}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-              className="shrink-0 w-[235px] sm:w-[270px] group"
+              className="shrink-0 w-[76vw] max-w-[270px] sm:w-[270px] snap-start group"
             >
               {/* Timeline marker above frame (matching 2021 / 2020 / 2019 markers in video) */}
               <div className="flex items-center justify-between text-[10px] font-mono text-[#7A7A78] border-b border-slate-900/[0.12] pb-2 mb-3">
@@ -326,7 +327,7 @@ export default function CreativeStudio() {
                   </div>
                 )}
 
-                <div className="absolute inset-0 bg-black/5 group-hover:bg-black/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-black/15 sm:bg-black/5 group-hover:bg-black/25 transition-colors flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141414] shadow-md">
                     <Play className="h-4 w-4 fill-current ml-0.5" />
                   </span>
@@ -367,9 +368,9 @@ export default function CreativeStudio() {
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-[#F3F3F1] border border-slate-900/[0.15] shadow-2xl overflow-hidden"
+              className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#F3F3F1] border border-slate-900/[0.15] shadow-2xl"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-900/[0.1]">
+              <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-900/[0.1] gap-3">
                 <div>
                   <p className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#7A7A78]">
                     {selectedVideo.categoryLabel} · {selectedVideo.format}
