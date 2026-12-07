@@ -1,4 +1,8 @@
 {
-    "cleanUrls":true,
-    "trailingSlash":false
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/studio", "destination": "/index.html" },
+    { "source": "/studio/(.*)", "destination": "/index.html" }
+  ]
 }
