@@ -68,7 +68,9 @@ export default function DevelopmentStudio() {
 
         {/* Hairline Tabular Index with smooth gliding black highlight */}
         <div
-          onMouseLeave={() => setHoveredId(null)}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') setHoveredId(null);
+          }}
           className="divide-y divide-slate-900/[0.1] border-y border-slate-900/[0.1]"
         >
           {DEV_STUDIO_TRACKS.map((track) => {
@@ -76,16 +78,24 @@ export default function DevelopmentStudio() {
             return (
               <motion.div
                 key={track.id}
-                onMouseEnter={() => setHoveredId(track.id)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setHoveredId(track.id);
+                }}
                 onClick={() => setHoveredId((prev) => (prev === track.id ? null : track.id))}
-                whileTap={{ scale: 0.992 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                className="dev-row-anim relative py-5 px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2 sm:gap-3 cursor-default"
+                whileTap={{ scale: 0.99 }}
+                transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+                style={{ WebkitTapHighlightColor: 'transparent' }}
+                className="dev-row-anim relative py-5 px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2 sm:gap-3 cursor-pointer select-none touch-manipulation"
               >
                 {isHovered && (
                   <motion.span
                     layoutId="devRowHighlight"
-                    transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{
+                      layout: { type: 'spring', stiffness: 185, damping: 26, mass: 0.95 },
+                      opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                    }}
                     className="absolute inset-0 bg-[#141414] z-0"
                   />
                 )}

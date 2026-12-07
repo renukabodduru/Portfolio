@@ -75,7 +75,9 @@ export default function SkillsSection() {
         {/* Side-by-side Core Technologies & Creative Tools */}
         <div
           ref={stackRef}
-          onMouseLeave={() => setHoveredTool(null)}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') setHoveredTool(null);
+          }}
           className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-start will-change-transform"
         >
           {SKILL_GROUPS.map((group, gIdx) => (
@@ -96,16 +98,24 @@ export default function SkillsSection() {
                   return (
                     <motion.li
                       key={key}
-                      onMouseEnter={() => setHoveredTool(key)}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === 'mouse') setHoveredTool(key);
+                      }}
                       onClick={() => setHoveredTool((prev) => (prev === key ? null : key))}
-                      whileTap={{ scale: 0.992 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                      className="skill-row-anim relative px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 py-3 sm:py-3.5 grid grid-cols-12 items-center gap-2 cursor-default"
+                      whileTap={{ scale: 0.99 }}
+                      transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+                      style={{ WebkitTapHighlightColor: 'transparent' }}
+                      className="skill-row-anim relative px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 py-3 sm:py-3.5 grid grid-cols-12 items-center gap-2 cursor-pointer select-none touch-manipulation"
                     >
                       {isHovered && (
                         <motion.span
                           layoutId="skillRowHighlight"
-                          transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{
+                            layout: { type: 'spring', stiffness: 185, damping: 26, mass: 0.95 },
+                            opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                          }}
                           className="absolute inset-0 bg-[#F97316] z-0"
                         />
                       )}

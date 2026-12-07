@@ -50,7 +50,9 @@ export default function TimelineSection() {
           </div>
 
           <div
-            onMouseLeave={() => setHoveredId(null)}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setHoveredId(null);
+            }}
             className="lg:col-span-8 divide-y divide-black/[0.08] border-y border-black/[0.08]"
           >
             {TIMELINE_ENTRIES.map((entry) => {
@@ -59,16 +61,24 @@ export default function TimelineSection() {
               return (
                 <motion.div
                   key={entry.id}
-                  onMouseEnter={() => setHoveredId(entry.id)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setHoveredId(entry.id);
+                  }}
                   onClick={() => setHoveredId((prev) => (prev === entry.id ? null : entry.id))}
-                  whileTap={{ scale: 0.992 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="idx-row relative py-5 px-2.5 sm:px-4 -mx-2.5 sm:-mx-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-start sm:items-center text-xs sm:text-sm cursor-default"
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+                  style={{ WebkitTapHighlightColor: 'transparent' }}
+                  className="idx-row relative py-5 px-2.5 sm:px-4 -mx-2.5 sm:-mx-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-start sm:items-center text-xs sm:text-sm cursor-pointer select-none touch-manipulation"
                 >
                   {isHovered && (
                     <motion.span
                       layoutId="timelineRowHighlight"
-                      transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{
+                        layout: { type: 'spring', stiffness: 185, damping: 26, mass: 0.95 },
+                        opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                      }}
                       className="absolute inset-0 bg-[#141414] z-0"
                     />
                   )}

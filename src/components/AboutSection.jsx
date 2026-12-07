@@ -251,12 +251,15 @@ export default function AboutSection() {
                 <motion.div
                   key={step.code}
                   data-process-step={step.code}
-                  onMouseEnter={() => setActiveStep(idx)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStep(idx);
+                  }}
                   onClick={() => setActiveStep(idx)}
                   animate={{ x: isActive ? 5 : 0 }}
                   whileTap={{ scale: 0.992 }}
                   transition={{ type: 'spring', stiffness: 200, damping: 26, mass: 0.95 }}
-                  className="about-fade relative py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 cursor-pointer"
+                  style={{ WebkitTapHighlightColor: 'transparent' }}
+                  className="about-fade relative py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 cursor-pointer select-none touch-manipulation"
                 >
                   {isActive && (
                     <motion.span
