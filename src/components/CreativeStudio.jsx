@@ -239,7 +239,7 @@ export default function CreativeStudio() {
             {CREATIVE_FILTERS.map((filter, idx) => {
               const active = activeFilter === filter.id;
               return (
-                <button
+                <motion.button
                   key={filter.id}
                   type="button"
                   role="tab"
@@ -248,15 +248,25 @@ export default function CreativeStudio() {
                     setActiveFilter(filter.id);
                     setHoveredProject(null);
                   }}
-                  className={`text-left transition-colors cursor-pointer ${
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                  className={`relative pb-1 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                     active
-                      ? 'text-[#141414] font-semibold underline underline-offset-4'
+                      ? 'text-[#141414] font-semibold'
                       : 'text-[#7A7A78] hover:text-[#141414]'
                   }`}
                 >
                   <span className="font-mono text-[10px] mr-1.5">0{idx + 1}</span>
                   <span>{filter.label}</span>
-                </button>
+                  {active && (
+                    <motion.span
+                      layoutId="creativeFilterUnderline"
+                      transition={{ type: 'spring', stiffness: 240, damping: 26 }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#141414]"
+                    />
+                  )}
+                </motion.button>
               );
             })}
           </div>
@@ -289,8 +299,9 @@ export default function CreativeStudio() {
               data-film-card="true"
               onMouseEnter={() => setHoveredProject(project)}
               onMouseLeave={() => setHoveredProject(null)}
-              whileHover={{ y: -6 }}
-              transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+              whileHover={{ y: -7 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 24 }}
               className="shrink-0 w-[76vw] max-w-[270px] sm:w-[270px] snap-start group"
             >
               {/* Timeline marker above frame (matching 2021 / 2020 / 2019 markers in video) */}
@@ -305,7 +316,7 @@ export default function CreativeStudio() {
                   if (!dragStateRef.current.moved) setSelectedVideo(project);
                 }}
                 aria-label={`Watch ${project.title}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#E5E5E2] border border-slate-900/[0.1] cursor-pointer block"
+                className="relative aspect-[4/3] w-full overflow-hidden bg-[#E5E5E2] border border-slate-900/[0.1] cursor-pointer block transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[0_18px_36px_-18px_rgba(20,20,20,0.28)]"
               >
                 {!thumbFailed ? (
                   <img
@@ -316,7 +327,7 @@ export default function CreativeStudio() {
                     onError={() =>
                       setFailedThumbs((prev) => ({ ...prev, [project.id]: true }))
                     }
-                    className="h-full w-full object-cover grayscale-[35%] group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover grayscale-[35%] group-hover:grayscale-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                   />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center bg-[#E5E5E2]">
@@ -327,8 +338,8 @@ export default function CreativeStudio() {
                   </div>
                 )}
 
-                <div className="absolute inset-0 bg-black/15 sm:bg-black/5 group-hover:bg-black/25 transition-colors flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141414] shadow-md">
+                <div className="absolute inset-0 bg-black/15 sm:bg-black/5 group-hover:bg-black/25 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#141414] shadow-md transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:scale-90 sm:group-hover:scale-100">
                     <Play className="h-4 w-4 fill-current ml-0.5" />
                   </span>
                 </div>
@@ -359,6 +370,7 @@ export default function CreativeStudio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setSelectedVideo(null)}
             className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           >
@@ -366,7 +378,7 @@ export default function CreativeStudio() {
               initial={{ opacity: 0, scale: 0.94, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              transition={{ type: 'spring', stiffness: 250, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#F3F3F1] border border-slate-900/[0.15] shadow-2xl"
             >
@@ -379,14 +391,17 @@ export default function CreativeStudio() {
                     {selectedVideo.title}
                   </h3>
                 </div>
-                <button
+                <motion.button
                   type="button"
                   onClick={() => setSelectedVideo(null)}
+                  whileHover={{ rotate: 90, scale: 1.05 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
                   aria-label="Close video player"
-                  className="h-9 w-9 border border-slate-900/[0.15] flex items-center justify-center text-[#141414] hover:bg-white cursor-pointer"
+                  className="h-9 w-9 border border-slate-900/[0.15] flex items-center justify-center text-[#141414] hover:bg-white transition-colors duration-250 cursor-pointer shrink-0"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </motion.button>
               </div>
 
               <div className="aspect-video w-full bg-black">
@@ -403,15 +418,18 @@ export default function CreativeStudio() {
                 <p className="text-xs sm:text-sm text-[#555553] max-w-xl">
                   {selectedVideo.description}
                 </p>
-                <a
+                <motion.a
                   href={selectedVideo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#141414] px-4 py-2 text-xs font-mono text-white hover:bg-black"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                  className="inline-flex items-center gap-1.5 bg-[#141414] px-4 py-2 text-xs font-mono text-white hover:bg-black transition-colors duration-250"
                 >
                   <span>OPEN ON YOUTUBE</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           </motion.div>

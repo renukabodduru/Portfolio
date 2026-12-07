@@ -57,21 +57,27 @@ export default function TimelineSection() {
               const isHovered = hoveredId === entry.id;
 
               return (
-                <div
+                <motion.div
                   key={entry.id}
                   onMouseEnter={() => setHoveredId(entry.id)}
                   onClick={() => setHoveredId((prev) => (prev === entry.id ? null : entry.id))}
+                  whileTap={{ scale: 0.992 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                   className="idx-row relative py-5 px-2.5 sm:px-4 -mx-2.5 sm:-mx-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-start sm:items-center text-xs sm:text-sm cursor-default"
                 >
                   {isHovered && (
                     <motion.span
                       layoutId="timelineRowHighlight"
-                      transition={{ type: 'spring', stiffness: 210, damping: 28, mass: 0.9 }}
+                      transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
                       className="absolute inset-0 bg-[#141414] z-0"
                     />
                   )}
 
-                  <div className="relative z-10 sm:col-span-5 space-y-1.5">
+                  <motion.div
+                    animate={{ x: isHovered ? 4 : 0 }}
+                    transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+                    className="relative z-10 sm:col-span-5 space-y-1.5"
+                  >
                     <span
                       className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-mono transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isHovered
@@ -88,7 +94,7 @@ export default function TimelineSection() {
                     >
                       {entry.title}
                     </p>
-                  </div>
+                  </motion.div>
 
                   <span
                     className={`relative z-10 sm:col-span-5 transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -105,7 +111,7 @@ export default function TimelineSection() {
                   >
                     {entry.period}
                   </span>
-                </div>
+                </motion.div>
               );
             })}
           </div>

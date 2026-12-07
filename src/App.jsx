@@ -76,10 +76,10 @@ export default function App() {
     setTransition({ active: true, label, instant: false });
     setTimeout(() => {
       onSwitch();
-    }, 360);
+    }, 420);
     setTimeout(() => {
       setTransition({ active: false, label: '', instant: false });
-    }, 820);
+    }, 940);
   };
 
   const navigateTo = (path, label = 'Studio OS') => {

@@ -51,15 +51,18 @@ export default function DevelopmentStudio() {
           </div>
 
           {githubUrl && (
-            <a
+            <motion.a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#141414] hover:opacity-65 transition-opacity"
+              whileHover={{ x: 2, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              className="group inline-flex items-center gap-1.5 text-[11px] font-mono text-[#141414] hover:opacity-70 transition-opacity duration-300"
             >
               <span>GITHUB @RENUKABODDURU</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
           )}
         </div>
 
@@ -71,26 +74,30 @@ export default function DevelopmentStudio() {
           {DEV_STUDIO_TRACKS.map((track) => {
             const isHovered = hoveredId === track.id;
             return (
-              <div
+              <motion.div
                 key={track.id}
                 onMouseEnter={() => setHoveredId(track.id)}
                 onClick={() => setHoveredId((prev) => (prev === track.id ? null : track.id))}
+                whileTap={{ scale: 0.992 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                 className="dev-row-anim relative py-5 px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2 sm:gap-3 cursor-default"
               >
                 {isHovered && (
                   <motion.span
                     layoutId="devRowHighlight"
-                    transition={{ type: 'spring', stiffness: 210, damping: 28, mass: 0.9 }}
+                    transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
                     className="absolute inset-0 bg-[#141414] z-0"
                   />
                 )}
-                <div
+                <motion.div
+                  animate={{ x: isHovered ? 4 : 0 }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 24 }}
                   className={`relative z-10 md:col-span-4 text-sm sm:text-base font-medium transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isHovered ? 'text-white' : 'text-[#141414]'
                   }`}
                 >
                   {track.title}
-                </div>
+                </motion.div>
                 <div
                   className={`relative z-10 md:col-span-6 text-xs sm:text-sm transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isHovered ? 'text-white/85' : 'text-[#555553]'
@@ -105,7 +112,7 @@ export default function DevelopmentStudio() {
                 >
                   {track.status}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

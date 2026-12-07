@@ -94,27 +94,31 @@ export default function SkillsSection() {
                   const isHovered = hoveredTool === key;
 
                   return (
-                    <li
+                    <motion.li
                       key={key}
                       onMouseEnter={() => setHoveredTool(key)}
                       onClick={() => setHoveredTool((prev) => (prev === key ? null : key))}
+                      whileTap={{ scale: 0.992 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                       className="skill-row-anim relative px-2.5 sm:px-3 -mx-2.5 sm:-mx-3 py-3 sm:py-3.5 grid grid-cols-12 items-center gap-2 cursor-default"
                     >
                       {isHovered && (
                         <motion.span
                           layoutId="skillRowHighlight"
-                          transition={{ type: 'spring', stiffness: 210, damping: 28, mass: 0.9 }}
+                          transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.95 }}
                           className="absolute inset-0 bg-[#F97316] z-0"
                         />
                       )}
 
-                      <span
+                      <motion.span
+                        animate={{ x: isHovered ? 4 : 0 }}
+                        transition={{ type: 'spring', stiffness: 240, damping: 24 }}
                         className={`relative z-10 col-span-9 text-xl sm:text-2xl xl:text-[2.25rem] tracking-[-0.025em] leading-[1.15] transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           itemIdx % 2 === 1 ? 'font-editorial italic' : 'font-normal'
                         } ${isHovered ? 'text-white' : 'text-[#141414]'}`}
                       >
                         {toolName}
-                      </span>
+                      </motion.span>
 
                       <span
                         className={`relative z-10 col-span-3 flex items-center justify-end gap-1.5 font-mono text-[11px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -122,9 +126,13 @@ export default function SkillsSection() {
                         }`}
                       >
                         <span>{num}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight
+                          className={`h-3.5 w-3.5 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isHovered ? 'translate-x-0.5 -translate-y-0.5' : ''
+                          }`}
+                        />
                       </span>
-                    </li>
+                    </motion.li>
                   );
                 })}
               </ul>

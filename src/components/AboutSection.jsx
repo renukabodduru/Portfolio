@@ -253,23 +253,28 @@ export default function AboutSection() {
                   data-process-step={step.code}
                   onMouseEnter={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
-                  animate={{ x: isActive ? 4 : 0 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-                  className={`about-fade py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 transition-colors duration-300 cursor-pointer ${isActive
-                    ? 'bg-white/75 backdrop-blur-md shadow-[0_10px_28px_-16px_rgba(29,78,216,0.2)]'
-                    : 'hover:bg-white/40'
-                    }`}
+                  animate={{ x: isActive ? 5 : 0 }}
+                  whileTap={{ scale: 0.992 }}
+                  transition={{ type: 'spring', stiffness: 200, damping: 26, mass: 0.95 }}
+                  className="about-fade relative py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 cursor-pointer"
                 >
-                  <div className="sm:col-span-4 flex items-baseline gap-2.5">
+                  {isActive && (
+                    <motion.span
+                      layoutId="processActiveCard"
+                      transition={{ type: 'spring', stiffness: 195, damping: 26, mass: 0.95 }}
+                      className="absolute inset-0 rounded-2xl bg-white/80 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(29,78,216,0.22)] z-0"
+                    />
+                  )}
+                  <div className="relative z-10 sm:col-span-4 flex items-baseline gap-2.5">
                     <span
-                      className={`text-xs font-mono transition-colors ${isActive ? 'text-[#2563EB] font-semibold' : 'text-[#7A7A78]'
+                      className={`text-xs font-mono transition-colors duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? 'text-[#2563EB] font-semibold' : 'text-[#7A7A78]'
                         }`}
                     >
                       {step.code}
                     </span>
                     <h3 className="text-lg font-medium text-[#141414]">{step.title}</h3>
                   </div>
-                  <p className="sm:col-span-8 text-sm text-[#3A4352] leading-[1.8]">
+                  <p className="relative z-10 sm:col-span-8 text-sm text-[#3A4352] leading-[1.8]">
                     {step.body}
                   </p>
                 </motion.div>

@@ -73,9 +73,10 @@ export default function ContactSection({ onNavigateItem }) {
         <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
           <motion.a
             href={`mailto:${PROFILE.email}`}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-6 py-3 text-xs sm:text-sm font-medium text-[#141414] hover:bg-white/90 max-w-full"
+            whileHover={{ y: -3, scale: 1.015 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-6 py-3 text-xs sm:text-sm font-medium text-[#141414] hover:bg-white/90 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-full"
           >
             <Mail className="h-4 w-4 shrink-0" />
             <span className="truncate">{PROFILE.email}</span>
@@ -84,9 +85,10 @@ export default function ContactSection({ onNavigateItem }) {
           <motion.button
             type="button"
             onClick={handleCopyEmail}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 text-xs sm:text-sm font-medium text-white hover:bg-white/10 cursor-pointer"
+            whileHover={{ y: -3, scale: 1.015 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 text-xs sm:text-sm font-medium text-white hover:bg-white/10 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
           >
             {copied ? (
               <>
@@ -104,16 +106,19 @@ export default function ContactSection({ onNavigateItem }) {
 
         <div className="mt-6 flex items-center justify-center gap-5">
           {PROFILE.socials.map((s) => (
-            <a
+            <motion.a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-white/60 hover:text-white transition-colors"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+              className="group inline-flex items-center gap-1 text-xs font-mono text-white/60 hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               <span>{s.label}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
           ))}
         </div>
       </div>
